@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>إعلاني | مصمم الإعلان الفوري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,10 +126,7 @@ header.top h1{font-size:2.4rem;color:var(--accent);text-shadow:0 1px 0 #fff,0 2p
 .stage,details.shop,section.step{border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(255,255,255,.96),var(--surface));
   box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(0,0,0,.04) inset,0 6px 0 -1px var(--edge2),0 18px 34px -12px var(--glow)}
 .canvas-box{perspective:1400px;padding:18px}
-canvas#ad{transform:rotateX(5deg) rotateY(-7deg);transform-origin:50% 60%;box-shadow:18px 26px 40px -10px rgba(0,0,0,.38),0 2px 0 rgba(255,255,255,.4) inset;transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:ilfloat 6s ease-in-out infinite}
-[dir=ltr] canvas#ad{transform:rotateX(5deg) rotateY(7deg)}
-.canvas-box:active canvas#ad,.canvas-box:hover canvas#ad{transform:none;animation-play-state:paused}
-@keyframes ilfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+canvas#ad{box-shadow:0 18px 36px -10px rgba(0,0,0,.42),0 4px 0 rgba(0,0,0,.18);cursor:pointer}
 .step h2 .n{width:34px;height:34px;font-weight:800;background:radial-gradient(circle at 35% 30%,#3FA2A2,var(--accent) 60%,var(--edge));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 3px 0 var(--edge),0 6px 10px var(--glow)}
 .chips label,.seg label{background:linear-gradient(180deg,#fff,var(--chip));border:1px solid var(--edge2);box-shadow:0 3px 0 var(--edge2),0 6px 10px -6px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s;font-weight:600}
 .chips label:active,.seg label:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge2)}
@@ -153,7 +150,19 @@ input[type=text],input[type=tel],input[type=number],textarea{box-shadow:0 2px 4p
   :root:not([data-theme="light"]) .bar{background:rgba(22,32,28,.75);border-top-color:#24322C}
   :root:not([data-theme="light"]) header.top h1{text-shadow:0 2px 0 #062F2C,0 3px 0 #062F2C,0 6px 12px var(--glow)}
   :root:not([data-theme="light"]) input[type=text],:root:not([data-theme="light"]) input[type=tel],:root:not([data-theme="light"]) textarea{background:var(--bg)}}
-@media (prefers-reduced-motion:reduce){canvas#ad{animation:none;transition:none}}
+
+/* bigger, easier text */
+html,body,button,a,canvas,.chips label,.seg label{touch-action:manipulation}
+body{font-size:18px}
+header.top p{font-size:1.05rem}
+label.f{font-size:1rem}
+input[type=text],input[type=tel],input[type=number],textarea{font-size:1.05rem;padding:13px 14px}
+.chips label,.seg label{font-size:1.02rem;padding:11px 16px}
+.step h2{font-size:1.25rem}
+details.shop summary{font-size:1.15rem}
+.toggle,.drop{font-size:1rem}
+.small,.toggle small,details.shop summary .hint{font-size:.92rem}
+.btn{font-size:1.05rem}
 /* Pro sheet */
 .psheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(5,20,18,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .psheet .box{width:min(520px,100%);background:linear-gradient(180deg,#fff,var(--surface));color:var(--ink);border-radius:26px 26px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 40px rgba(0,0,0,.3);text-align:center}
@@ -840,6 +849,13 @@ document.addEventListener('change',e=>{
   if(t.name==='lang'){ state.lang=t.value; state.custom={headline:false,sub:false,cta:false,caption:false}; applyPresets(); }
   if(t.name==='format'){ state.format=t.value; }
   render();
+});
+
+/* ---------- tap the preview ---------- */
+canvas.addEventListener('click',e=>{
+  const r=canvas.getBoundingClientRect(), y=(e.clientY-r.top)/r.height;
+  if(y<0.2){ const h=$('#headline'); h.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>{h.focus();h.select&&h.select();},350); }
+  else $('#photoInput').click();
 });
 
 /* ---------- toast ---------- */
