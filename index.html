@@ -6,13 +6,22 @@
 <title>إعلاني | مصمم الإعلان الفوري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;800&family=Lalezar&family=Reem+Kufi:wght@500;700&family=Amiri:wght@400;700&family=Changa:wght@500;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Tajawal";src:url(fonts/tajawal-500.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Tajawal";src:url(fonts/tajawal-800.woff) format("woff");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Cairo";src:url(fonts/cairo-600.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Cairo";src:url(fonts/cairo-800.woff) format("woff");font-weight:700 900;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-500.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-700.woff) format("woff");font-weight:700 900;font-display:swap}
+</style>
 <style>
 :root{
   --bg:#EEF2F0; --surface:#FFFFFF; --ink:#13221C; --muted:#5B6B64; --line:#D5DEDA;
   --accent:#0F5257; --accent-ink:#FFFFFF; --saffron:#F2A900; --chip:#E3EAE7;
-  --display:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;
-  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+  --display:-apple-system,"SF Arabic","SF Pro Display",system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
+  --body:-apple-system,"SF Arabic","SF Pro Text",system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
+  --edge:#0A3A3E; --edge2:#C7D2CD; --glow:rgba(15,82,87,.28);
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -110,6 +119,53 @@ button{font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* ====== 3D look ====== */
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(242,169,0,.18),transparent 60%),radial-gradient(900px 700px at -10% 20%,rgba(15,82,87,.22),transparent 60%),var(--bg);background-attachment:fixed}
+header.top h1{font-size:2.4rem;color:var(--accent);text-shadow:0 1px 0 #fff,0 2px 0 var(--edge2),0 3px 0 var(--edge2),0 6px 10px var(--glow)}
+.stage,details.shop,section.step{border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(255,255,255,.96),var(--surface));
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(0,0,0,.04) inset,0 6px 0 -1px var(--edge2),0 18px 34px -12px var(--glow)}
+.canvas-box{perspective:1400px;padding:18px}
+canvas#ad{transform:rotateX(5deg) rotateY(-7deg);transform-origin:50% 60%;box-shadow:18px 26px 40px -10px rgba(0,0,0,.38),0 2px 0 rgba(255,255,255,.4) inset;transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:ilfloat 6s ease-in-out infinite}
+[dir=ltr] canvas#ad{transform:rotateX(5deg) rotateY(7deg)}
+.canvas-box:active canvas#ad,.canvas-box:hover canvas#ad{transform:none;animation-play-state:paused}
+@keyframes ilfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.step h2 .n{width:34px;height:34px;font-weight:800;background:radial-gradient(circle at 35% 30%,#3FA2A2,var(--accent) 60%,var(--edge));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 3px 0 var(--edge),0 6px 10px var(--glow)}
+.chips label,.seg label{background:linear-gradient(180deg,#fff,var(--chip));border:1px solid var(--edge2);box-shadow:0 3px 0 var(--edge2),0 6px 10px -6px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s;font-weight:600}
+.chips label:active,.seg label:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge2)}
+.chips input:checked+label,.seg input:checked+label{background:linear-gradient(180deg,#1C7A80,var(--accent));border-color:var(--edge);box-shadow:0 3px 0 var(--edge),0 8px 14px -6px var(--glow);color:#fff}
+.btn{transition:transform .08s,box-shadow .08s}
+.btn-primary{background:linear-gradient(180deg,#1C7A80,var(--accent));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 0 var(--edge),0 10px 18px -8px var(--glow)}
+.btn-ghost{background:linear-gradient(180deg,#fff,var(--chip));border:1px solid var(--edge2);box-shadow:0 4px 0 var(--edge2)}
+.btn-ai{background:linear-gradient(180deg,#FFC93C,var(--saffron));box-shadow:0 4px 0 #B67F00}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 transparent}
+input[type=text],input[type=tel],input[type=number],textarea{box-shadow:0 2px 4px rgba(0,0,0,.06) inset;background:linear-gradient(180deg,var(--chip),var(--bg))}
+.drop{background:linear-gradient(180deg,rgba(255,255,255,.6),transparent);border-color:var(--edge2)}
+.bar{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid rgba(255,255,255,.8);box-shadow:0 -10px 30px -12px rgba(0,0,0,.25)}
+.probtn{position:absolute;top:0;inset-inline-end:68px;border:0;border-radius:999px;padding:7px 14px;font-family:var(--display);font-weight:800;font-size:.88rem;color:#3A2A00;background:linear-gradient(180deg,#FFE08A,#F2A900);box-shadow:0 3px 0 #B67F00,0 8px 14px -6px rgba(182,127,0,.6)}
+.probtn:active{transform:translateY(3px);box-shadow:0 0 0 #B67F00}
+.probtn.on{background:linear-gradient(180deg,#fff7d6,#ffe08a)}
+.chips label .crown{font-size:.75rem;margin-inline-start:4px}
+.fontchips label{font-size:1rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--edge:#062F2C;--edge2:#0A110E;--glow:rgba(79,179,169,.25)}
+  :root:not([data-theme="light"]) .stage,:root:not([data-theme="light"]) details.shop,:root:not([data-theme="light"]) section.step{background:linear-gradient(180deg,#1B2722,var(--surface));border-color:#24322C}
+  :root:not([data-theme="light"]) .chips label,:root:not([data-theme="light"]) .seg label,:root:not([data-theme="light"]) .btn-ghost{background:linear-gradient(180deg,#24322C,var(--chip))}
+  :root:not([data-theme="light"]) .bar{background:rgba(22,32,28,.75);border-top-color:#24322C}
+  :root:not([data-theme="light"]) header.top h1{text-shadow:0 2px 0 #062F2C,0 3px 0 #062F2C,0 6px 12px var(--glow)}
+  :root:not([data-theme="light"]) input[type=text],:root:not([data-theme="light"]) input[type=tel],:root:not([data-theme="light"]) textarea{background:var(--bg)}}
+@media (prefers-reduced-motion:reduce){canvas#ad{animation:none;transition:none}}
+/* Pro sheet */
+.psheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(5,20,18,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.psheet .box{width:min(520px,100%);background:linear-gradient(180deg,#fff,var(--surface));color:var(--ink);border-radius:26px 26px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 40px rgba(0,0,0,.3);text-align:center}
+.psheet .crownbig{font-size:3.4rem;filter:drop-shadow(0 6px 8px rgba(182,127,0,.45))}
+.psheet h3{font-family:var(--display);font-weight:800;font-size:1.45rem;margin:4px 0}
+.psheet ul{list-style:none;padding:0;margin:14px 0;text-align:start;display:grid;gap:8px}
+.psheet li{background:var(--chip);border-radius:12px;padding:10px 12px;font-weight:600}
+.psheet .why{color:var(--muted);margin:0 0 6px}
+.psheet .btn{width:100%;margin-top:8px}
+.psheet .links{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:.85rem}
+.psheet .links a,.psheet .links button{color:var(--muted);background:none;border:0;text-decoration:underline;padding:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .psheet .box{background:linear-gradient(180deg,#1B2722,var(--surface))}}
 </style>
 </head>
 <body>
@@ -118,6 +174,7 @@ button{font:inherit;cursor:pointer}
     <h1 data-i18n="title">إعلاني</h1>
     <p data-i18n="tag">صوّر منتجك، واطلع بإعلان جاهز للنشر خلال دقيقة.</p>
     <button type="button" class="langbtn" id="uiLang" aria-label="Change language">EN</button>
+    <button type="button" class="probtn" id="proBtn" hidden>👑 برو</button>
   </header>
 
   <div class="grid">
@@ -178,6 +235,8 @@ button{font:inherit;cursor:pointer}
         <div class="chips" role="radiogroup" aria-label="المناسبة" data-i18n-aria="occ" id="occasions"></div>
         <label class="f" data-i18n="layout">القالب</label>
         <div class="chips" role="radiogroup" aria-label="القالب" data-i18n-aria="layout" id="layouts"></div>
+        <label class="f" data-i18n="adFont">خط الإعلان</label>
+        <div class="chips fontchips" role="radiogroup" aria-label="خط الإعلان" data-i18n-aria="adFont" id="fonts"></div>
         <label class="f" data-i18n="adLang">لغة الإعلان</label>
         <div class="chips" role="radiogroup" aria-label="اللغة" data-i18n-aria="adLang" id="langs"></div>
       </section>
@@ -223,7 +282,13 @@ const I18N={
   tShare:'تعذّر فتح المشاركة. جرّب مرة ثانية.',tImgFail:'تعذّر تجهيز الصورة.',tImgSaved:'تم حفظ الصورة.',tWait:'انتظر لحظة ثم جرّب.',tNoVidSave:'المتصفح لا يدعم حفظ الفيديو هنا.',tLongPress:'اضغط مطوّلاً على المعاينة لحفظ الصورة.',
   tNoRec:'تسجيل الفيديو غير مدعوم في هذا المتصفح.',tRecFail:'تعذّر بدء تسجيل الفيديو.',tVidFail:'تعذّر تجهيز الفيديو.',tVidSaved:'تم حفظ الفيديو.',tCopied:'تم نسخ النص.',tCopyMan:'حدّد النص وانسخه يدوياً.',
   aiWorking:'يكتب النص الآن…',aiDone:'تم. عدّل أي كلمة تريدها مباشرة.',aiDenied:'لم يُسمح باستخدام الذكاء الاصطناعي. النص الجاهز ما زال يعمل.',aiBusy:'طلبات كثيرة الآن. جرّب بعد دقيقة.',aiFail:'تعذّرت كتابة النص الآن. النص الجاهز ما زال يعمل.',
-  langBtn:'EN',langAria:'Switch to English'},
+  langBtn:'EN',langAria:'Switch to English',adFont:'خط الإعلان',
+  proBtn:'👑 برو',proOn:'👑 برو',proTitle:'إعلاني برو',proSub:'كل الأدوات لإعلانات تبيع أكثر — شراء مرة وحدة للأبد',
+  pf1:'🎨 كل القوالب: جريء وأنيق',pf2:'✍️ كل الخطوط العربية المميزة',pf3:'🎬 تصدير الإعلان كفيديو',pf4:'✨ بدون علامة «إعلاني» على الإعلان',
+  proBuy:p=>p?`اشترِ برو — ${p}`:'اشترِ برو',proWait:'جارٍ الشراء…',proRestore:'استرجاع المشتريات',proLater:'مو الحين',proTerms:'شروط الاستخدام',proPrivacy:'الخصوصية',
+  proHave:'عندك برو 👑',proThanks:'مبروك! صار عندك إعلاني برو 👑',proStore:'المتجر مو جاهز، جرّب بعد لحظات',proFail:'ما تمت العملية',proConn:'تعذّر الاتصال بالمتجر',
+  proRestoring:'جارٍ استرجاع المشتريات…',proRestored:'تم الاسترجاع ✓',proNone:'ما لقينا شراء على هذا الحساب',
+  whyLayout:'هذا القالب من مميزات برو.',whyFont:'هذا الخط من مميزات برو.',whyVideo:'تصدير الفيديو من مميزات برو.',wm:'صُمم بتطبيق إعلاني'},
  en:{title:'Ilani',docTitle:'Ilani | Instant Ad Maker',tag:'Snap your product and get a ready-to-post ad in a minute.',aPreview:'Ad preview',aSize:'Size',fmtSq:'Square post',fmtSt:'Story & WhatsApp status',
   shop:'Shop details',shopHint:'Saved on your device',shopName:'Shop name',phShop:'e.g. Frankincense Perfumes',shopPhone:'WhatsApp number',shopColor:'Shop colour',colorHint:'Used in the regular ads',logo:'Logo',pickLogo:'Choose logo',clearLogo:'Remove logo',
   s1:'Product photo',dropT:'Add product photos or video',dropS:'You can pick several photos and videos. Photos on a plain background give the best result',rmBg:'Remove light background',rmBgS:'Works with photos on a white or single-colour background',
@@ -235,12 +300,33 @@ const I18N={
   tShare:'Couldn’t open sharing. Try again.',tImgFail:'Couldn’t prepare the image.',tImgSaved:'Image saved.',tWait:'Wait a moment, then try again.',tNoVidSave:'This browser can’t save the video here.',tLongPress:'Press and hold the preview to save the image.',
   tNoRec:'Video recording isn’t supported in this browser.',tRecFail:'Couldn’t start recording the video.',tVidFail:'Couldn’t prepare the video.',tVidSaved:'Video saved.',tCopied:'Text copied.',tCopyMan:'Select the text and copy it.',
   aiWorking:'Writing the text…',aiDone:'Done. Edit any word you like.',aiDenied:'AI wasn’t allowed. The ready-made text still works.',aiBusy:'Too many requests right now. Try again in a minute.',aiFail:'Couldn’t write the text right now. The ready-made text still works.',
-  langBtn:'ع',langAria:'التبديل إلى العربية'}
+  langBtn:'ع',langAria:'التبديل إلى العربية',adFont:'Ad font',
+  proBtn:'👑 Pro',proOn:'👑 Pro',proTitle:'Ilani Pro',proSub:'Every tool for ads that sell more — one-time purchase, forever',
+  pf1:'🎨 All templates: Bold and Elegant',pf2:'✍️ All premium Arabic fonts',pf3:'🎬 Export your ad as a video',pf4:'✨ No “Ilani” mark on your ads',
+  proBuy:p=>p?`Get Pro — ${p}`:'Get Pro',proWait:'Purchasing…',proRestore:'Restore purchases',proLater:'Not now',proTerms:'Terms of Use',proPrivacy:'Privacy',
+  proHave:'You have Pro 👑',proThanks:'Congrats! You now have Ilani Pro 👑',proStore:'The store isn’t ready yet. Try again in a moment.',proFail:'The purchase didn’t complete',proConn:'Couldn’t connect to the store',
+  proRestoring:'Restoring purchases…',proRestored:'Restored ✓',proNone:'No purchase found on this account',
+  whyLayout:'This template is a Pro feature.',whyFont:'This font is a Pro feature.',whyVideo:'Video export is a Pro feature.',wm:'Made with Ilani'}
 };
 let UI=(()=>{ try{ const v=localStorage.getItem('ilani-ui'); if(v==='ar'||v==='en') return v; }catch(_){} return /^ar/i.test(navigator.language||'ar')?'ar':'en'; })();
 const L=k=>I18N[UI][k];
-const DISP = 'Alexandria, "IBM Plex Sans Arabic", Tahoma, sans-serif';
-const BODY = '"IBM Plex Sans Arabic", Tahoma, sans-serif';
+const AD_FONTS = [
+  // id, Arabic name, English name, headline family, body family, pro?
+  ['tajawal','تجوال','Tajawal','"Tajawal"','"Tajawal"',0],
+  ['cairo','القاهرة','Cairo','"Cairo"','"Cairo"',0],
+  ['plex','بلكس','Plex','"IBM Plex Sans Arabic"','"IBM Plex Sans Arabic"',1],
+  ['alexandria','الإسكندرية','Alexandria','Alexandria','"IBM Plex Sans Arabic"',1],
+  ['lalezar','لاله‌زار','Lalezar','Lalezar','"Cairo"',1],
+  ['kufi','كوفي','Kufi','"Reem Kufi"','"Tajawal"',1],
+  ['changa','تشانغا','Changa','Changa','Changa',1],
+  ['amiri','أميري','Amiri','Amiri','Amiri',1],
+  ['ruqaa','رقعة','Ruqaa','"Aref Ruqaa"','"Tajawal"',1]
+];
+const FB=', Tahoma, sans-serif';
+let DISP = '"Tajawal"'+FB, BODY = '"Tajawal"'+FB;
+function setAdFont(id){ const f=AD_FONTS.find(x=>x[0]===id)||AD_FONTS[0]; DISP=f[3]+FB; BODY=f[4]+FB;
+  if(document.fonts){ Promise.all([document.fonts.load('800 80px '+f[3]),document.fonts.load('500 40px '+f[4])]).then(()=>render(),()=>{}); } }
+const PRO_LAYOUTS=['bold','elegant'];
 
 const OCC = [
   ['normal','عادي','Regular'],['sale','تخفيضات','Sale'],['ramadan','رمضان','Ramadan'],['eid','العيد','Eid'],['national','اليوم الوطني','National Day'],['new','منتج جديد','New arrival']
@@ -251,20 +337,24 @@ const LANGS = [['om','عماني','Omani dialect'],['fu','فصحى','Standard Ar
 const state = {
   shop:{name:'',phone:'',color:'#0F5257',logo:null},
   product:'',price:'',oldPrice:'',note:'',
-  occasion:'normal',layout:'classic',lang:(UI==='en'?'en':'om'),format:'square',removeBg:true,
+  occasion:'normal',layout:'classic',font:(()=>{try{return localStorage.getItem('ilani-font')||'tajawal'}catch(_){return 'tajawal'}})(),lang:(UI==='en'?'en':'om'),format:'square',removeBg:true,
   headline:'',sub:'',cta:'',caption:'',
   custom:{headline:false,sub:false,cta:false,caption:false},
   src:null, cut:null, logoImg:null, media:[], cur:0, recording:false
 };
 
 /* ---------- chips ---------- */
+function isPro(){ return typeof PRO!=='undefined' ? !!PRO.on : !(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()); }
 function makeChips(el,name,items,current){
-  el.innerHTML = items.map(([v,a,e])=>`<input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v===current?'checked':''}><label for="${name}-${v}">${UI==='en'?e:a}</label>`).join('');
+  const locked=v=>!isPro()&&((name==='layout'&&PRO_LAYOUTS.includes(v))||(name==='font'&&(AD_FONTS.find(f=>f[0]===v)||[])[5]));
+  const fam=v=>{ if(name!=='font') return ''; const f=AD_FONTS.find(x=>x[0]===v); return f?` style="font-family:${f[3].replace(/"/g,"'")}${FB}"`:''; };
+  el.innerHTML = items.map(([v,a,e])=>`<input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v===current?'checked':''}><label for="${name}-${v}"${fam(v)}>${UI==='en'?e:a}${locked(v)?'<span class="crown" aria-hidden="true">👑</span>':''}</label>`).join('');
 }
 function makeAllChips(){
   makeChips($('#occasions'),'occasion',OCC,state.occasion);
   makeChips($('#layouts'),'layout',LAYOUTS,state.layout);
   makeChips($('#langs'),'lang',LANGS,state.lang);
+  makeChips($('#fonts'),'font',AD_FONTS.map(f=>[f[0],f[1],f[2]]),state.font);
 }
 makeAllChips();
 
@@ -654,6 +744,13 @@ function draw(){
   };
   if(state.layout==='bold') layoutBold(ctx,W,H,d);
   else layoutClassic(ctx,W,H,d,state.layout==='elegant');
+  if(!isPro()) watermark(ctx,W,H);
+}
+function watermark(c,W,H){
+  const t='✦ '+L('wm'), s=H>W?24:19; c.save(); c.font=`700 ${s}px ${BODY}`; c.direction=UI==='ar'?'rtl':'ltr';
+  const w=c.measureText(t).width+s*1.4, h=s*1.7, x=(W-w)/2, y=H-h-(H>W?14:8);
+  c.globalAlpha=.82; c.fillStyle='rgba(0,0,0,.45)'; rr(c,x,y,w,h,h/2); c.fill();
+  c.globalAlpha=1; c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(t,W/2,y+h/2+1); c.restore();
 }
 
 /* ---------- inputs ---------- */
@@ -737,7 +834,9 @@ document.querySelectorAll('.clrbtn').forEach(b=>b.addEventListener('click',()=>{
 document.addEventListener('change',e=>{
   const t=e.target; if(t.type!=='radio') return;
   if(t.name==='occasion'){ state.occasion=t.value; applyPresets(); }
-  if(t.name==='layout'){ state.layout=t.value; }
+  if(t.name==='layout'){ if(!isPro()&&PRO_LAYOUTS.includes(t.value)){ makeAllChips(); proSheet(L('whyLayout')); return; } state.layout=t.value; }
+  if(t.name==='font'){ const f=AD_FONTS.find(x=>x[0]===t.value); if(!isPro()&&f&&f[5]){ makeAllChips(); proSheet(L('whyFont')); return; }
+    state.font=t.value; try{localStorage.setItem('ilani-font',t.value)}catch(_){} setAdFont(t.value); }
   if(t.name==='lang'){ state.lang=t.value; state.custom={headline:false,sub:false,cta:false,caption:false}; applyPresets(); }
   if(t.name==='format'){ state.format=t.value; }
   render();
@@ -824,6 +923,45 @@ if(isNative){
   if(HP) document.addEventListener('click',e=>{ if(e.target.closest('.chips label,.seg label,.btn')) HP.impact({style:'LIGHT'}).catch(()=>{}); },true);
 }
 
+/* ---------- Ilani Pro (in-app purchase, iPhone app only; the web version stays fully open) ---------- */
+const PRO_ID='com.salemaljabri.ilani.pro';
+const EULA='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+var PRO={on:!isNative,ready:false,price:'',busy:false};
+try{ if(isNative) PRO.on=localStorage.getItem('ilani-pro')==='1'; }catch(_){}
+function proSet(v){ PRO.on=!!v; try{localStorage.setItem('ilani-pro',v?'1':'0')}catch(_){} proUI(); makeAllChips(); render(); }
+const proStore=()=>window.CdvPurchase&&CdvPurchase.store;
+function initPro(){ if(!isNative) return;
+  const go=()=>{ const st=proStore(); if(!st) return; const {ProductType,Platform}=CdvPurchase;
+    st.register([{id:PRO_ID,type:ProductType.NON_CONSUMABLE,platform:Platform.APPLE_APPSTORE}]);
+    st.when().approved(t=>t.finish()).finished(()=>refreshPro()).productUpdated(()=>{readPrice();refreshPro()}).receiptUpdated(()=>refreshPro());
+    st.error(e=>{ PRO.busy=false; if(e&&e.code!==6777006) toast(L('proConn')); });
+    st.initialize([Platform.APPLE_APPSTORE]).then(()=>{ PRO.ready=true; readPrice(); refreshPro(); }); };
+  if(window.CdvPurchase) go(); else document.addEventListener('deviceready',go,{once:true}); }
+function readPrice(){ const st=proStore(); const p=st&&st.get(PRO_ID); if(p&&p.pricing) PRO.price=p.pricing.price; }
+function refreshPro(){ const st=proStore(); if(!st||!PRO.ready) return; if(st.owned(PRO_ID)&&!PRO.on){ PRO.busy=false; closeSheet(); proSet(true); toast(L('proThanks')); } }
+async function buyPro(){ const st=proStore(); const p=st&&st.get(PRO_ID); const o=p&&p.getOffer();
+  if(!o){ toast(L('proStore')); return; }
+  PRO.busy=true; proSheet(); const err=await o.order(); if(err){ PRO.busy=false; proSheet(); if(err.code!==CdvPurchase.ErrorCode.PAYMENT_CANCELLED) toast(L('proFail')); } }
+async function restorePro(){ const st=proStore(); if(!st) return; toast(L('proRestoring')); try{ await st.restorePurchases(); }catch(_){}
+  setTimeout(()=>{ refreshPro(); toast(PRO.on?L('proRestored'):L('proNone')); },1500); }
+function closeSheet(){ const el=document.getElementById('psheet'); if(el) el.remove(); }
+function proSheet(why){
+  if(PRO.on){ toast(L('proHave')); return; }
+  closeSheet();
+  const el=document.createElement('div'); el.className='psheet'; el.id='psheet';
+  el.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="crownbig">👑</div><h3 id="pt">${L('proTitle')}</h3>
+    ${why?`<p class="why">${why}</p>`:''}<p class="why">${L('proSub')}</p>
+    <ul><li>${L('pf1')}</li><li>${L('pf2')}</li><li>${L('pf3')}</li><li>${L('pf4')}</li></ul>
+    <button class="btn btn-primary" id="pBuy" type="button" ${PRO.busy?'disabled':''}>${PRO.busy?L('proWait'):L('proBuy')(PRO.price)}</button>
+    <button class="btn btn-ghost" id="pLater" type="button">${L('proLater')}</button>
+    <div class="links"><button type="button" id="pRestore">${L('proRestore')}</button><a href="${EULA}" target="_blank" rel="noopener">${L('proTerms')}</a><a href="privacy.html" target="_blank" rel="noopener">${L('proPrivacy')}</a></div></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click',e=>{ if(e.target===el) closeSheet(); });
+  el.querySelector('#pBuy').onclick=buyPro; el.querySelector('#pLater').onclick=closeSheet; el.querySelector('#pRestore').onclick=restorePro;
+}
+function proUI(){ const b=$('#proBtn'); if(!b) return; b.hidden=!isNative; b.textContent=L(PRO.on?'proOn':'proBtn'); b.classList.toggle('on',PRO.on); }
+$('#proBtn').addEventListener('click',()=>proSheet());
+
 $('#saveBtn').addEventListener('click',()=>{
   draw();
   canvas.toBlob(async blob=>{
@@ -854,6 +992,7 @@ function pickMime(){
 }
 $('#videoBtn').addEventListener('click',async()=>{
   if(state.recording||!state.media.length) return;
+  if(!isPro()){ proSheet(L('whyVideo')); return; }
   const mime=pickMime();
   if(mime===null||!canvas.captureStream){ toast(L('tNoRec')); return; }
   // audio from video clips (WebAudio)
@@ -925,7 +1064,7 @@ function applyUI(){
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label',L(el.dataset.i18nAria)); });
   if(!state.recording){ $('#saveBtn').textContent=L(isNative?'saveApp':'saveWeb'); $('#videoBtn').textContent=L(isNative?'videoApp':'videoWeb'); }
   const lb=$('#uiLang'); lb.textContent=L('langBtn'); lb.setAttribute('aria-label',L('langAria'));
-  makeAllChips(); renderGallery();
+  makeAllChips(); renderGallery(); if(typeof proUI==='function') proUI();
 }
 $('#uiLang').addEventListener('click',()=>{
   UI = UI==='ar'?'en':'ar';
@@ -934,11 +1073,10 @@ $('#uiLang').addEventListener('click',()=>{
 });
 
 /* ---------- start ---------- */
-applyUI(); loadShop(); applyPresets(); render();
+setAdFont(state.font); applyUI(); loadShop(); applyPresets(); render(); initPro(); proUI();
 if(document.fonts){
   Promise.all([
-    document.fonts.load(`800 80px Alexandria`),document.fonts.load(`700 40px Alexandria`),
-    document.fonts.load(`500 40px "IBM Plex Sans Arabic"`),document.fonts.load(`700 40px "IBM Plex Sans Arabic"`)
+    document.fonts.load(`800 80px "Tajawal"`),document.fonts.load(`500 40px "Tajawal"`)
   ]).then(render,render);
 }
 })();

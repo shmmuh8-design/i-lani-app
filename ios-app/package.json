@@ -4,7 +4,7 @@
   "private": true,
   "description": "تطبيق إعلاني للآيفون — نسخة Capacitor من موقع إعلاني",
   "scripts": {
-    "build": "rm -rf www && mkdir -p www && cp ../index.html www/index.html && cp ../privacy.html www/privacy.html",
+    "build": "rm -rf www && mkdir -p www && cp ../index.html www/index.html && cp ../privacy.html www/privacy.html && cp -r ../fonts www/fonts",
     "assets": "capacitor-assets generate --ios --iconBackgroundColor '#0F5257' --splashBackgroundColor '#0F5257' --splashBackgroundColorDark '#093438'"
   },
   "dependencies": {
@@ -12,7 +12,8 @@
     "@capacitor/ios": "^7.0.0",
     "@capacitor/filesystem": "^7.0.0",
     "@capacitor/share": "^7.0.0",
-    "@capacitor/haptics": "^7.0.0"
+    "@capacitor/haptics": "^7.0.0",
+    "cordova-plugin-purchase": "^13.10.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
