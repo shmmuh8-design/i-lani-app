@@ -916,6 +916,9 @@ ${hasImg?'الصورة المرفقة هي صورة المنتج الذي يُع
 /* ---------- iPhone app (Capacitor): save & share through the iOS share sheet ---------- */
 const Cap = window.Capacitor;
 const isNative = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
+// نسخة أندرويد (جوجل بلاي): مجانية بالكامل بدون برو
+const isAndroid = !!(Cap && Cap.getPlatform && Cap.getPlatform()==='android');
+const HAS_PRO = isNative && !isAndroid;
 const plug = n => isNative ? ((Cap.Plugins && Cap.Plugins[n]) || (Cap.registerPlugin ? Cap.registerPlugin(n) : null)) : null;
 const FS = plug('Filesystem'), SH = plug('Share'), HP = plug('Haptics');
 function blobToBase64(blob){
@@ -942,11 +945,11 @@ if(isNative){
 /* ---------- Ilani Pro (in-app purchase, iPhone app only; the web version stays fully open) ---------- */
 const PRO_ID='com.salemaljabri.ilani.pro';
 const EULA='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-var PRO={on:!isNative,ready:false,price:'',busy:false};
-try{ if(isNative) PRO.on=localStorage.getItem('ilani-pro')==='1'; }catch(_){}
+var PRO={on:!HAS_PRO,ready:false,price:'',busy:false};
+try{ if(HAS_PRO) PRO.on=localStorage.getItem('ilani-pro')==='1'; }catch(_){}
 function proSet(v){ PRO.on=!!v; try{localStorage.setItem('ilani-pro',v?'1':'0')}catch(_){} proUI(); makeAllChips(); render(); }
 const proStore=()=>window.CdvPurchase&&CdvPurchase.store;
-function initPro(){ if(!isNative) return;
+function initPro(){ if(!HAS_PRO) return;
   const go=()=>{ const st=proStore(); if(!st) return; const {ProductType,Platform}=CdvPurchase;
     st.register([{id:PRO_ID,type:ProductType.NON_CONSUMABLE,platform:Platform.APPLE_APPSTORE}]);
     st.when().approved(t=>t.finish()).finished(()=>refreshPro()).productUpdated(()=>{readPrice();refreshPro()}).receiptUpdated(()=>refreshPro());
@@ -975,7 +978,7 @@ function proSheet(why){
   el.addEventListener('click',e=>{ if(e.target===el) closeSheet(); });
   el.querySelector('#pBuy').onclick=buyPro; el.querySelector('#pLater').onclick=closeSheet; el.querySelector('#pRestore').onclick=restorePro;
 }
-function proUI(){ const b=$('#proBtn'); if(!b) return; b.hidden=!isNative; b.textContent=L(PRO.on?'proOn':'proBtn'); b.classList.toggle('on',PRO.on); }
+function proUI(){ const b=$('#proBtn'); if(!b) return; b.hidden=!HAS_PRO; b.textContent=L(PRO.on?'proOn':'proBtn'); b.classList.toggle('on',PRO.on); }
 $('#proBtn').addEventListener('click',()=>proSheet());
 
 $('#saveBtn').addEventListener('click',()=>{
